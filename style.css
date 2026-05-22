@@ -1,0 +1,109 @@
+/* Official AMU Academic Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+Pro:wght@400;600;700&display=swap');
+
+:root {
+    --amu-green: #006633;
+    --amu-gold: #FFD700;
+    --bg-light: #f4f7f6;
+    --text-dark: #2c3e50;
+    --white: #ffffff;
+}
+
+/* Remove Streamlit default top padding */
+.block-container {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+}
+
+header {visibility: hidden;}
+
+.stApp {
+    background-color: var(--bg-light);
+    font-family: 'Source Sans Pro', sans-serif;
+    color: var(--text-dark);
+}
+
+/* 1. Official Header & Title */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--amu-green) !important;
+    font-weight: 700 !important;
+}
+
+/* 2. Login & Input Fields (High Visibility) */
+.stTextInput label {
+    color: var(--amu-green) !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+}
+
+div[data-baseweb="input"] {
+    background-color: var(--white) !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 8px !important;
+}
+
+input {
+    color: var(--text-dark) !important;
+    -webkit-text-fill-color: var(--text-dark) !important;
+}
+
+/* 3. Official Buttons */
+.stButton > button {
+    background-color: var(--amu-green) !important;
+    color: var(--amu-gold) !important;
+    border: 2px solid var(--amu-gold) !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.stButton > button:hover {
+    background-color: #004d26 !important;
+    box-shadow: 0 4px 12px rgba(0, 102, 51, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 4. Chat Bubbles (Academic Style) */
+.stChatMessage {
+    border-radius: 12px !important;
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
+}
+
+[data-testid="stChatMessageUser"] {
+    background: #e1f5fe !important; /* Soft academic blue */
+    border-left: 5px solid #0288d1 !important;
+}
+
+[data-testid="stChatMessageAssistant"] {
+    background: #f1f8e9 !important; /* Soft academic green */
+    border-left: 5px solid var(--amu-green) !important;
+}
+
+/* 5. Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: var(--amu-green) !important;
+    color: var(--white) !important;
+}
+
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] p {
+    color: var(--amu-gold) !important;
+}
+
+[data-testid="stSidebar"] button {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: var(--white) !important;
+    border: 1px solid var(--amu-gold) !important;
+}
+
+/* Footer */
+.chat-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
