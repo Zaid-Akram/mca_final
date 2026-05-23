@@ -209,7 +209,7 @@ def render_faculties():
     col1, col2 = st.columns(2)
     for i, (faculty, depts) in enumerate(faculties.items()):
         with (col1 if i % 2 == 0 else col2):
-            with st.expander(f"📚 {faculty}"):
+            with st.expander(f" {faculty}"):
                 for dept in depts:
                     st.write(f"- {dept}")
 

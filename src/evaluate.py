@@ -67,11 +67,11 @@ from langsmith.evaluation import evaluate
 try:
     grader_llm = ChatGoogleGenerativeAI(model="gemini-flash-lite-latest", temperature=0)
     grader_llm.invoke("test")
-    print("✅ Evaluator LLM connected (gemini-flash-lite-latest).")
+    print("Evaluator LLM connected (gemini-flash-lite-latest).")
 except Exception:
     grader_llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash", temperature=0)
     grader_llm.invoke("test")
-    print("✅ Evaluator LLM connected (gemini-2.0-flash).")
+    print("Evaluator LLM connected (gemini-2.0-flash).")
 
 correctness_grader = grader_llm.with_structured_output(CorrectnessGrade)
 relevance_grader = grader_llm.with_structured_output(RelevanceGrade)
@@ -114,7 +114,7 @@ def target_rag_bot(inputs: dict) -> dict:
 
 # 7. Run the Evaluation
 def run_evaluation():
-    print("🚀 Starting Modern RAG Evaluation...")
+    print("Starting Modern RAG Evaluation...")
     prepare_dataset()
     
     results = evaluate(
@@ -126,11 +126,11 @@ def run_evaluation():
             "version": "1.2", 
             "engine": "Llama-3.1-8B",
             "retriever_k": 5,
-            "embedding_model": "BAAI/bge-small-en-v1.5",
+            "embedding_model": "nomic-embed-text-v1.5",
             "grader": grader_llm.model
         }
     )
-    print("🎉 Evaluation Complete! View results in your LangSmith Dashboard.")
+    print("Evaluation Complete! View results in your LangSmith Dashboard.")
     return results
 
 if __name__ == "__main__":
